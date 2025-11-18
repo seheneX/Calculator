@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #222;
+            color: #fff;
+        }
+        .calc {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+        #display {
+            width: 100%;
+            height: 50px;
+            font-size: 22px;
+            margin-bottom: 10px;
+            padding: 5px;
+            border-radius: 5px;
+            border: none;
+            text-align: right;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .operator { background-color: orange; color: white; }
+        .clear { background-color: red; color: white; }
+        .history {
+            max-height: 100px;
+            overflow-y: auto;
+            margin-top: 10px;
+            background-color: #444;
+            padding: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="addValue('/')">/</button>
+        <button class="operator" onclick="addValue('*')">*</button>
+        <button class="operator" onclick="addValue('-')">-</button>
+
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button class="operator" onclick="addValue('+')">+</button>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button class="operator" onclick="calculate()">=</button>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button onclick="addValue('0')" style="grid-column: span 2;">0</button>
+        <button onclick="addValue('.')">.</button>
+    </div>
+
+    <div class="history" id="history"></div>
+</div>
+
+<script>
+    var display = document.getElementById('display');
+    var historyDiv = document.getElementById('history');
+
+    function addValue(val) {
+        display.value += val;
+    }
+
+    function clearDisplay() {
+        display.value = '';
+    }
+
+    function calculate() {
+        try {
+            var result = eval(display.value);
+            historyDiv.innerHTML += display.value + " = " + result + "<br>";
+            display.value = result;
+            historyDiv.scrollTop = historyDiv.scrollHeight; // scroll to bottom
+        } catch {
+            display.value = "Error";
+        }
+    }
+
+    // Simple keyboard support
+    document.addEventListener('keydown', function(e){
+        if("0123456789".includes(e.key)) {
+            addValue(e.key);
+        } else if("+*/-.".includes(e.key)) {
+            addValue(e.key);
+        } else if(e.key === "Enter") {
+            calculate();
+        } else if(e.key === "Backspace") {
+            display.value = display.value.slice(0,-1);
+        } else if(e.key.toLowerCase() === "c") {
+            clearDisplay();
+        }
+    });
+</script>
+
+</body>
+</html>
